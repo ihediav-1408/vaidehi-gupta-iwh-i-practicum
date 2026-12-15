@@ -1,0 +1,30 @@
+
+doctype html
+html
+    head
+        title= title
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        link(rel="stylesheet", href="/css/style.css")
+    body
+        main.container
+            h1 Tech Projects Dashboard
+            p Manage your custom HubSpot object records below.
+
+            a.button(href="/update-cobj") Add to this table
+
+            if data && data.length
+                table
+                    thead
+                        tr
+                            th Name
+                            th Technology
+                            th Project Status
+                    tbody
+                        each record in data
+                            tr
+                                td= record.properties.name || '—'
+                                td= record.properties.technology || '—'
+                                td= record.properties.project_status || '—'
+            else
+                p No Tech Projects records found yet.

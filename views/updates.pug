@@ -1,0 +1,26 @@
+
+doctype html
+html
+    head
+        title= title
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        link(rel="stylesheet", href="/css/style.css")
+    body
+        main.container
+            h1 Add a Tech Project
+            p Enter the details below to create a new HubSpot record.
+
+            form(action="/update-cobj", method="POST")
+                label(for="name") Project Name
+                input#name(type="text", name="name", required)
+
+                label(for="technology") Technology
+                input#technology(type="text", name="technology", required)
+
+                label(for="project_status") Project Status
+                input#project_status(type="text", name="project_status", required)
+
+                button.button(type="submit") Create Project
+
+            a(href="/") Return to the homepage
